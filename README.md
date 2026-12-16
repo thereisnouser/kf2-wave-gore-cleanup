@@ -1,5 +1,7 @@
 # KF2 Wave Gore Cleanup
 
+<img src="icon.png" alt="Wave Gore Cleanup icon" width="128" />
+
 **Automatically clear accumulated blood and corpses at the beginning of each wave in Killing Floor 2.** Wave Gore Cleanup removes old gore effects on each connected client's machine while allowing new effects to appear during combat.
 
 ## ✨ Features
@@ -28,11 +30,11 @@ If the server is running, open Task Manager (Ctrl + Shift + Esc), select Details
 ### 2. Install the mod
 
 1. Stop all server instances sharing the installation.
-2. Download WaveGoreCleanup-0.1.1.zip from the [releases page](https://github.com/thereisnouser/kf2-wave-gore-cleanup/releases) once the asset is available (not the source-code ZIP).
+2. Download WaveGoreCleanup-0.1.1.zip from the [releases page](https://github.com/thereisnouser/kf2-wave-gore-cleanup/releases) (not the source-code ZIP).
 3. Extract all files and double-click **install.cmd**.
 4. Paste your server folder path and press Enter.
 
-The installer copies WaveGoreCleanup.u into KFGame\BrewedPC, verifies its hash, backs up any different existing package and creates a separate basic launcher. It does not edit existing configuration or startup scripts. The installer was tested on an isolated mock server directory; the release ZIP still awaits validation.
+The installer copies WaveGoreCleanup.u into KFGame\BrewedPC, verifies its hash, backs up any different existing package and creates a separate basic launcher. It does not edit existing configuration or startup scripts. The installer was tested on an isolated mock server directory for initial installation, repeated installation and package replacement with backup. The release ZIP passed the packaging script's archive-content and binary SHA256 checks.
 
 ### 3. Start the server with the mod enabled
 
@@ -112,7 +114,7 @@ The Windows installer is adapted from Trader Anywhere. It validates the server f
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\package.ps1
 ```
 
-The script does not rebuild or upload. ZIP execution and verification are pending. The original installer license is retained in `LICENSE-Installer.txt`.
+The script does not rebuild or upload. ZIP creation and its built-in archive-content and SHA256 checks passed on Windows on 2026-12-16. The original installer license is retained in `LICENSE-Installer.txt`.
 
 ### Steam Workshop (maintainers)
 

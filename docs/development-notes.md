@@ -76,7 +76,7 @@ The script stages only the distribution binary, preview and metadata in a new di
 
 ### Windows installer validation (2026-12-16)
 
-On an isolated mock server directory, `install.ps1` installed the approved package and created `StartServer.cmd`. Repeating the install detected the identical package and reused the launcher. Replacing the mock installed file with a 16-byte marker then reinstalling created a 16-byte backup and restored the approved binary SHA256. No production server files were touched. The launcher was not executed against a real server in this test. Collision handling, running-process rejection and rollback on copy failure were reviewed but not exercised. MIT was approved by the maintainer; release packaging remains pending.
+On an isolated mock server directory, `install.ps1` installed the approved package and created `StartServer.cmd`. Repeating the install detected the identical package and reused the launcher. Replacing the mock installed file with a 16-byte marker then reinstalling created a 16-byte backup and restored the approved binary SHA256. No production server files were touched. The launcher was not executed against a real server in this test. Collision handling, running-process rejection and rollback on copy failure were reviewed but not exercised. MIT was approved by the maintainer; the approved Workshop icon was committed and the Windows packaging script successfully created `dist/WaveGoreCleanup-0.1.1.zip`, verifying the exact file list and archived binary SHA256. GitHub asset upload remains pending.
 
 ### If the build fails
 
