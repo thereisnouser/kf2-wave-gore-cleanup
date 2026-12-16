@@ -17,7 +17,7 @@ Join a server running the mutator and play normally. At the start of a new wave,
 
 ## 📦 Installation
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (item ID: `3845518084`). Subscribing downloads the Workshop content but does not enable the mutator on a dedicated server. The downloaded package and remote client delivery still need verification.
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (item ID: `3845518084`). Subscribing downloads the Workshop content but does not enable the mutator on a dedicated server. The first published package (v0.1.0) was downloaded and hash-verified. The v0.1.1 test build has not yet been published; remote client delivery remains unverified.
 
 > **Experimental build.** A public release ZIP and a verified automatic installer are not available yet. Workshop distribution and multiplayer compatibility are still being tested. Use a separate modded/Unranked test server, not a live Ranked server.
 
@@ -35,7 +35,7 @@ If it is stopped, use the installation folder specified in SteamCMD's `force_ins
 
 Build the package using the Development instructions below. The resulting file is `dist/BrewedPC/Script/WaveGoreCleanup.u`.
 
-For a Windows test server, stop all instances sharing its installation and copy the package to `KFGame\BrewedPC\WaveGoreCleanup.u`. This follows the installation layout used by Trader Anywhere; the newly brewed Wave Gore Cleanup package has not yet been tested with this distribution workflow. Keep a backup of any existing copy. Connecting clients must also have access to the matching package.
+For a Windows test server, stop all instances sharing its installation and copy the package to `KFGame\BrewedPC\WaveGoreCleanup.u`. This layout was verified for dedicated-server startup of v0.1.1 on 2026-12-16. Keep a backup of any existing copy. Connecting clients must also have access to the matching package.
 
 ### 3. Start the server with the mod enabled
 
@@ -80,7 +80,7 @@ Stop the test server, remove only `WaveGoreCleanup.WaveGoreCleanupMutator` from 
 
 - Intended for modded/Unranked Survival servers. Not officially whitelisted by Tripwire; Ranked progression is not guaranteed.
 - Standalone and single-client dedicated-server cleanup were visually verified with the original prototype.
-- An initial dedicated test with Unofficial KF2 Patch succeeded. The WebAdmin controller filter compiled in the first Workshop build. The new Safe Mut Loader entry point and runtime are awaiting compilation and multiplayer verification.
+- v0.1.1 initialized locally and completed two cleanup calls. On 2026-12-16, Safe Mut Loader loaded v0.1.1 alongside Unofficial KF2 Patch and Trader Anywhere after automatic map travel and reported the server as Ranked. Actual perk XP, manual map travel and multiplayer cleanup remain unverified.
 - Remote multiplayer, join-in-progress, automatic client package delivery, pickup persistence and actual perk XP remain unverified.
 
 ## 🛠️ Development
@@ -126,7 +126,7 @@ Finish a wave, observe the cleanup, then confirm that new gore appears during co
 
 ### Implementation
 
-The entry-point `WaveGoreCleanupMutator` supports conventional loading and advertises `WaveGoreCleanupRuntime` to Safe Mut Loader. The server-only runtime creates a replicated, owner-relevant helper for each `KFPlayerController`. This change is awaiting SDK and runtime verification. The client-side `WaveGoreCleanupClient` checks replicated wave state every 250 ms and uses `KFGoreManager` and the local decal pools to remove old gore. It does not use cheat commands.
+The entry-point `WaveGoreCleanupMutator` supports conventional loading and advertises `WaveGoreCleanupRuntime` to Safe Mut Loader. The server-only runtime creates a replicated, owner-relevant helper for each `KFPlayerController`. Local initialization and dedicated-server loading through SML are verified for the v0.1.1 test build. The client-side `WaveGoreCleanupClient` checks replicated wave state every 250 ms and uses `KFGoreManager` and the local decal pools to remove old gore. It does not use cheat commands.
 
 See [development notes](docs/development-notes.md) for build history, SDK troubleshooting, reference APIs and the remaining validation plan.
 

@@ -2,7 +2,8 @@
 
 ## Unreleased (planned 0.1.1)
 
-- Move server initialization and helper provisioning to a server-only `WaveGoreCleanupRuntime` and expose it through `GetLocalString()` for Safe Mut Loader, following Trader Anywhere's entry-point pattern. SDK compilation and runtime testing pending; Workshop still contains the earlier package.
+- Move server initialization and helper provisioning to a server-only `WaveGoreCleanupRuntime` and expose it through `GetLocalString()` for Safe Mut Loader, following Trader Anywhere's entry-point pattern. Local build and startup through SML verified on 2026-12-16; Workshop still contains the earlier package.
+- Local v0.1.1 log confirmed runtime initialization, one player helper and two cleanup calls. Dedicated-server startup with UKFP and Trader Anywhere v0.1.1 confirmed SML loaded the runtime and reported Ranked after automatic map travel; actual perk XP and multiplayer cleanup remain unverified.
 
 - Restrict helper creation to `KFPlayerController`, excluding WebAdmin's `TeamChatProxy` by class hierarchy.
 - Synchronize sources into the user `KFGame/Src` directory instead of the SDK development tree; stale user sources caused the old unsupported-property warning.
