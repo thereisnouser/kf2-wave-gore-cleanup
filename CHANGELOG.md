@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased (planned 0.1.1)
+## 0.1.1 — 2026-12-16 (Workshop; GitHub ZIP pending)
+
+- Adopt MIT for the project, retaining the original installer license notice.
 
 - Move server initialization and helper provisioning to a server-only `WaveGoreCleanupRuntime` and expose it through `GetLocalString()` for Safe Mut Loader, following Trader Anywhere's entry-point pattern. Local build and startup through SML verified on 2026-12-16; Workshop was updated to v0.1.1 on 2026-12-16.
 - Local v0.1.1 log confirmed runtime initialization, one player helper and two cleanup calls. Dedicated-server startup with UKFP and Trader Anywhere v0.1.1 confirmed SML loaded the runtime and reported Ranked after automatic map travel; manual WebAdmin travel from Spillway to BioticsLab also reloaded the runtime through SML and retained its reported Ranked status. Single-client dedicated-server gameplay confirmed two cleanup calls. Actual perk XP and two-client cleanup remain unverified.
 - Update existing Workshop item via SteamCMD with explicit `publishedfileid`; maintainer confirmed success and post-update checks. Add a preparation-only script with fixed IDs, isolated staging and required approved SHA256. Preparation script ran successfully on Windows; no second upload was performed.
-- Adapt Windows installer and ZIP packaging from Trader Anywhere; preserve original MIT notice in `LICENSE-Installer.txt`. Installer and packaging await Windows validation; project license is not yet selected.
+- Adapt Windows installer and ZIP packaging from Trader Anywhere; preserve original MIT notice in `LICENSE-Installer.txt`. Windows mock-directory tests passed for initial install, repeated identical install, launcher reuse, backup and replacement, with the approved SHA256 confirmed. ZIP validation remains pending.
 
 - Restrict helper creation to `KFPlayerController`, excluding WebAdmin's `TeamChatProxy` by class hierarchy.
 - Synchronize sources into the user `KFGame/Src` directory instead of the SDK development tree; stale user sources caused the old unsupported-property warning.

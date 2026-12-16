@@ -17,64 +17,63 @@ Join a server running the mutator and play normally. At the start of a new wave,
 
 ## 📦 Installation
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (item ID: `3845518084`). Subscribing downloads the Workshop content but does not enable the mutator on a dedicated server. The first published package (v0.1.0) was downloaded and hash-verified. The existing item was updated to v0.1.1 via SteamCMD on 2026-12-16; the maintainer confirmed the post-update checks. Remote client delivery without a preinstalled package remains unverified.
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (item ID: 3845518084). Subscribing downloads the content but does not enable the mutator on a dedicated server.
 
-> **Experimental build.** A public release ZIP is not available yet. The Windows installer and packaging script are in development and await local validation. Workshop distribution and multiplayer compatibility are still being tested. Use a separate modded/Unranked test server, not a live Ranked server.
+These instructions are for an existing **Windows KF2 dedicated server**. No SDK or programming knowledge is needed to use the release ZIP.
 
 ### 1. Find your server folder
 
-If your Windows dedicated server is currently running:
+If the server is running, open Task Manager (Ctrl + Shift + Esc), select Details, right-click KFServer.exe and choose Open file location. Go up two folders from Binaries\Win64 and copy the server root path. If stopped, use the SteamCMD installation directory or your hosting panel.
 
-1. Press **Ctrl + Shift + Esc** to open Task Manager.
-2. Open the **Details** tab, find `KFServer.exe`, right-click it and choose **Open file location**.
-3. Go up two folders from `Binaries\Win64` to find the server root.
+### 2. Install the mod
 
-If it is stopped, use the installation folder specified in SteamCMD's `force_install_dir` or your hosting panel.
+1. Stop all server instances sharing the installation.
+2. Download WaveGoreCleanup-0.1.1.zip from the [releases page](https://github.com/thereisnouser/kf2-wave-gore-cleanup/releases) once the asset is available (not the source-code ZIP).
+3. Extract all files and double-click **install.cmd**.
+4. Paste your server folder path and press Enter.
 
-### 2. Prepare the mod for testing
-
-Build the package using the Development instructions below. The resulting file is `dist/BrewedPC/Script/WaveGoreCleanup.u`.
-
-For a Windows test server, stop all instances sharing its installation and copy the package to `KFGame\BrewedPC\WaveGoreCleanup.u`. This layout was verified for dedicated-server startup of v0.1.1 on 2026-12-16. Keep a backup of any existing copy. Connecting clients must also have access to the matching package.
+The installer copies WaveGoreCleanup.u into KFGame\BrewedPC, verifies its hash, backs up any different existing package and creates a separate basic launcher. It does not edit existing configuration or startup scripts. The installer was tested on an isolated mock server directory; the release ZIP still awaits validation.
 
 ### 3. Start the server with the mod enabled
 
-Back up your existing server launcher, then add the mutator to the map URL. Keep all existing server options, ports and other mods.
+#### Option A — Basic server
 
-**Example — no other mutators:**
+Open the server folder and double-click **StartServer.cmd** (or **StartServer-WaveGoreCleanup.cmd** if the first filename was occupied). Use the exact path printed by the installer and press Y to start.
 
-```text
-KF-Spillway?Game=KFGameContent.KFGameInfo_Survival?Mutator=WaveGoreCleanup.WaveGoreCleanupMutator
-```
+This launches basic Survival on Spillway, without SML or custom launch options. It may be Unranked. Stop other servers using the same ports first. If both filenames are occupied, use Option B.
 
-**Example — another mutator is already enabled:**
+#### Option B — Keep your existing server settings
 
-```text
-KF-Spillway?Mutator=ExampleMod.ExampleMutator,WaveGoreCleanup.WaveGoreCleanupMutator
-```
+Back up your existing launcher. Add the mutator to the map URL, preserving every other option and existing mutator. If you use a hosting panel, edit its mutator list instead.
 
-Do not add a second `?Mutator=` option. `ExampleMod.ExampleMutator` represents your existing mod. If you use a hosting panel, edit its mutator list or startup arguments instead.
+**No other mutators:**
+
+    KF-Spillway?Game=KFGameContent.KFGameInfo_Survival?Mutator=WaveGoreCleanup.WaveGoreCleanupMutator
+
+**Another mutator is already enabled:**
+
+    KF-Spillway?Mutator=ExampleMod.ExampleMutator,WaveGoreCleanup.WaveGoreCleanupMutator
+
+Do not add a second ?Mutator= option. ExampleMod.ExampleMutator is a placeholder for your existing mod. Keep existing SML configuration and custom ports unchanged.
 
 ### 4. Check that it works
 
-Join your test server, finish a wave and watch the beginning of the next wave. Old blood and corpses should disappear, while new gore should continue to appear during combat.
+Join your server, finish a wave and observe the start of the next wave. Old blood and corpses should disappear; new gore should continue to appear during combat.
 
-Look for these messages in the server log:
+Server log:
 
-```text
-[Wave Gore Cleanup] Runtime initialized (v0.1.1)
-[Wave Gore Cleanup] Client helper created for
-```
+    [Wave Gore Cleanup] Runtime initialized (v0.1.1)
+    [Wave Gore Cleanup] Client helper created for
 
-The cleanup confirmation is written to the **client** log:
+Client log:
 
-```text
-[Wave Gore Cleanup] Local gore cleanup completed
-```
+    [Wave Gore Cleanup] Local gore cleanup completed
+
+Connecting clients need access to the matching package. Automatic delivery to a fresh remote client is not yet verified.
 
 ### Uninstall
 
-Stop the test server, remove only `WaveGoreCleanup.WaveGoreCleanupMutator` from the launcher (or the whole `?Mutator=` option if it is the only mod), then restart. Delete the unused package only once no server uses it.
+Stop the server, remove only WaveGoreCleanup.WaveGoreCleanupMutator from its launcher (remove the whole Mutator option if it is the only mod), then restart. Delete the unused package only once no server uses it. You can remove the optional launcher generated by the installer; keep your original launcher.
 
 ## ⚠️ Compatibility
 
@@ -107,7 +106,13 @@ Omit `-Brew` to compile only, or omit both switches to prepare the SDK sources a
 
 The Windows installer is adapted from Trader Anywhere. It validates the server folder, checks for running instances before replacing a package, backs up an existing package, verifies the installed hash, and creates a separate basic launcher without overwriting existing scripts. This launcher does not configure SML and may be Unranked. Existing custom launchers remain unchanged.
 
-`package.ps1` creates `dist/WaveGoreCleanup-0.1.1.zip` from the approved build, installer and license files, verifies archive contents and the archived package hash. Packaging awaits the project license and Windows validation. The original installer license is retained in `LICENSE-Installer.txt`.
+`package.ps1` creates `dist/WaveGoreCleanup-0.1.1.zip` from the approved build, installer and license files, verifies archive contents and the archived package hash. The project uses MIT. To package the exact approved v0.1.1 binary, run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\package.ps1
+```
+
+The script does not rebuild or upload. ZIP execution and verification are pending. The original installer license is retained in `LICENSE-Installer.txt`.
 
 ### Steam Workshop (maintainers)
 
@@ -145,9 +150,13 @@ The entry-point `WaveGoreCleanupMutator` supports conventional loading and adver
 
 See [development notes](docs/development-notes.md) for build history, SDK troubleshooting, reference APIs and the remaining validation plan.
 
+## 📄 License
+
+Distributed under the [MIT License](LICENSE). The original Trader Anywhere installer notice is preserved in [LICENSE-Installer.txt](LICENSE-Installer.txt).
+
 ## 🔗 Links
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) · [Report an issue](https://github.com/thereisnouser/kf2-wave-gore-cleanup/issues) · [Changelog](CHANGELOG.md) · [Development notes](docs/development-notes.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) · [Releases](https://github.com/thereisnouser/kf2-wave-gore-cleanup/releases) · [Report an issue](https://github.com/thereisnouser/kf2-wave-gore-cleanup/issues) · [Changelog](CHANGELOG.md) · [Development notes](docs/development-notes.md)
 
 ---
 
