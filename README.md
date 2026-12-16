@@ -80,7 +80,7 @@ Stop the test server, remove only `WaveGoreCleanup.WaveGoreCleanupMutator` from 
 
 - Intended for modded/Unranked Survival servers. Not officially whitelisted by Tripwire; Ranked progression is not guaranteed.
 - Standalone and single-client dedicated-server cleanup were visually verified with the original prototype.
-- v0.1.1 initialized locally and completed two cleanup calls. On 2026-12-16, Safe Mut Loader loaded v0.1.1 alongside Unofficial KF2 Patch and Trader Anywhere after automatic map travel and reported the server as Ranked. Actual perk XP, manual map travel and multiplayer cleanup remain unverified.
+- v0.1.1 initialized locally and completed two cleanup calls. On 2026-12-16, Safe Mut Loader loaded v0.1.1 alongside Unofficial KF2 Patch and Trader Anywhere after automatic map travel and reported the server as Ranked. A subsequent manual map change from Spillway to BioticsLab also reloaded the runtime through SML and retained its reported Ranked status. Actual perk XP and multiplayer cleanup remain unverified.
 - Remote multiplayer, join-in-progress, automatic client package delivery, pickup persistence and actual perk XP remain unverified.
 
 ## 🛠️ Development
