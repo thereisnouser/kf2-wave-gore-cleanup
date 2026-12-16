@@ -1,23 +1,24 @@
-[h1]Wave Gore Cleanup[/h1]
-A small mutator for Killing Floor 2 that clears accumulated blood and corpses at the beginning of each wave.
+Automatically clear accumulated blood and corpses at the beginning of each wave in Killing Floor 2.
 
-[h1]Features[/h1]
+[h1]✨ Features[/h1]
 [list]
-[*] Removes dead bodies, blood splats, blood pools and cosmetic giblets at wave start.
-[*] Cleanup runs locally on each connected client.
-[*] New gore can appear normally during combat.
-[*] Does not intentionally remove weapons, ammo or cash pickups.
-[*] No cheat console commands required.
+[*] Automatic cleanup — clears the local dead-body pool, cosmetic giblets, blood splats and blood decal pools at wave start.
+[*] Normal combat effects — new gore can appear during combat.
+[*] Targeted cleanup — uses the gore manager and cosmetic giblets, not weapon, ammo or cash pickup classes.
+[*] No cheats required — uses the game's gore-manager APIs.
 [/list]
 
-[h1]Installation[/h1]
+[h1]🎮 How to use[/h1]
+Join a server running the mutator and play normally. Cleanup runs locally on connected clients at the beginning of each wave. No commands or hotkeys are needed.
+
+[h1]📦 Installation[/h1]
+For Windows dedicated servers, download the release ZIP and follow the installation guide on GitHub. Steam subscription downloads the Workshop content but does not automatically enable the mutator.
+
 Mutator: WaveGoreCleanup.WaveGoreCleanupMutator
 
-Steam subscription downloads the content but does not automatically enable the mutator on a dedicated server.
+Connecting clients need access to the matching package through the server's mod distribution setup. Intended for modded/Unranked Survival servers; not officially whitelisted by Tripwire. Ranked progression is not guaranteed.
 
-[h1]Compatibility and status[/h1]
-Experimental build for modded Survival servers. Local and single-client dedicated server cleanup have been tested. Multiple network clients, automatic package delivery, dropped item persistence and perk progression are still being validated. Not officially whitelisted; Ranked progression is not guaranteed.
+[h1]🔗 Links[/h1]
+[url=https://github.com/thereisnouser/kf2-wave-gore-cleanup]GitHub[/url] · [url=https://github.com/thereisnouser/kf2-wave-gore-cleanup/releases]Releases[/url] · [url=https://github.com/thereisnouser/kf2-wave-gore-cleanup/issues]Report an issue[/url] · [url=https://github.com/thereisnouser/kf2-wave-gore-cleanup/blob/main/CHANGELOG.md]Changelog[/url]
 
-[url=https://github.com/thereisnouser/kf2-wave-gore-cleanup]Source code and setup instructions[/url]
-
-Made by thereisnouser
+[i]Made by thereisnouser[/i]
