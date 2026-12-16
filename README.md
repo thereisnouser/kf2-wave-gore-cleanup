@@ -17,7 +17,7 @@ Join a server running the mutator and play normally. At the start of a new wave,
 
 ## 📦 Installation
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (item ID: `3845518084`). Subscribing downloads the Workshop content but does not enable the mutator on a dedicated server. The first published package (v0.1.0) was downloaded and hash-verified. The v0.1.1 test build has not yet been published; remote client delivery remains unverified.
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (item ID: `3845518084`). Subscribing downloads the Workshop content but does not enable the mutator on a dedicated server. The first published package (v0.1.0) was downloaded and hash-verified. The existing item was updated to v0.1.1 via SteamCMD on 2026-12-16; the maintainer confirmed the post-update checks. Remote client delivery without a preinstalled package remains unverified.
 
 > **Experimental build.** A public release ZIP and a verified automatic installer are not available yet. Workshop distribution and multiplayer compatibility are still being tested. Use a separate modded/Unranked test server, not a live Ranked server.
 
@@ -80,7 +80,7 @@ Stop the test server, remove only `WaveGoreCleanup.WaveGoreCleanupMutator` from 
 
 - Intended for modded/Unranked Survival servers. Not officially whitelisted by Tripwire; Ranked progression is not guaranteed.
 - Standalone and single-client dedicated-server cleanup were visually verified with the original prototype.
-- v0.1.1 initialized locally and completed two cleanup calls. On 2026-12-16, Safe Mut Loader loaded v0.1.1 alongside Unofficial KF2 Patch and Trader Anywhere after automatic map travel and reported the server as Ranked. A subsequent manual map change from Spillway to BioticsLab also reloaded the runtime through SML and retained its reported Ranked status. Actual perk XP and multiplayer cleanup remain unverified.
+- v0.1.1 initialized locally and completed two cleanup calls. On 2026-12-16, Safe Mut Loader loaded v0.1.1 alongside Unofficial KF2 Patch and Trader Anywhere after automatic map travel and reported the server as Ranked. A subsequent manual map change from Spillway to BioticsLab also reloaded the runtime through SML and retained its reported Ranked status. Single-client dedicated-server gameplay then confirmed two local cleanup calls. Actual perk XP and two-client cleanup remain unverified.
 - Remote multiplayer, join-in-progress, automatic client package delivery, pickup persistence and actual perk XP remain unverified.
 
 ## 🛠️ Development
@@ -112,7 +112,16 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\publish-workshop.ps1 `
   -SdkDir '<Killing Floor 2 SDK directory>'
 ```
 
-First publication succeeded on 2026-11-25: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (ID `3845518084`). The `-Upload` option is now disabled to prevent duplicate items. Updating the existing item by Workshop ID is not implemented yet. Preparation-only mode remains available.
+First publication succeeded on 2026-11-25: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (ID `3845518084`). The `-Upload` option is now disabled to prevent duplicate items. Preparation-only mode remains available for the historical uploader. For updates, use the separate SteamCMD preparation script below.
+
+On 2026-12-16, SteamCMD successfully updated item `3845518084` using an explicit `publishedfileid`. To stage an update from a tested brewed binary, supply its approved SHA256 and an ASCII change note:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\prepare-workshop-update.ps1 `
+  -ExpectedSha256 '<64-character approved SHA256>' -ChangeNote 'Release notes'
+```
+
+The script creates an isolated content directory and VDF with fixed app/item IDs. It verifies the binary and does not upload or request credentials. Open SteamCMD, sign in interactively as the item owner, and run the `workshop_build_item` command printed by the script. Check `Committing update...Success.`, then verify the downloaded package hash and existing item metadata. The VDF deliberately omits title, description and preview so this is a content-only update. Do not use the first-publication uploader for updates.
 
 ### Local testing
 
