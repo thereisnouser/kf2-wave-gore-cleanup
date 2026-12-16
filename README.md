@@ -19,7 +19,7 @@ Join a server running the mutator and play normally. At the start of a new wave,
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845518084) (item ID: `3845518084`). Subscribing downloads the Workshop content but does not enable the mutator on a dedicated server. The first published package (v0.1.0) was downloaded and hash-verified. The existing item was updated to v0.1.1 via SteamCMD on 2026-12-16; the maintainer confirmed the post-update checks. Remote client delivery without a preinstalled package remains unverified.
 
-> **Experimental build.** A public release ZIP and a verified automatic installer are not available yet. Workshop distribution and multiplayer compatibility are still being tested. Use a separate modded/Unranked test server, not a live Ranked server.
+> **Experimental build.** A public release ZIP is not available yet. The Windows installer and packaging script are in development and await local validation. Workshop distribution and multiplayer compatibility are still being tested. Use a separate modded/Unranked test server, not a live Ranked server.
 
 ### 1. Find your server folder
 
@@ -102,6 +102,12 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup-and-build.ps1 `
 The script synchronizes the UnrealScript sources into the user `KFGame\Src` directory, registers the package, backs up the previous compiled file and requires a fresh compilation with zero errors and warnings. It then brews and hash-checks `dist/BrewedPC/Script/WaveGoreCleanup.u`.
 
 Omit `-Brew` to compile only, or omit both switches to prepare the SDK sources and configuration only. No dedicated server files are modified.
+
+### Release packaging (maintainers)
+
+The Windows installer is adapted from Trader Anywhere. It validates the server folder, checks for running instances before replacing a package, backs up an existing package, verifies the installed hash, and creates a separate basic launcher without overwriting existing scripts. This launcher does not configure SML and may be Unranked. Existing custom launchers remain unchanged.
+
+`package.ps1` creates `dist/WaveGoreCleanup-0.1.1.zip` from the approved build, installer and license files, verifies archive contents and the archived package hash. Packaging awaits the project license and Windows validation. The original installer license is retained in `LICENSE-Installer.txt`.
 
 ### Steam Workshop (maintainers)
 
